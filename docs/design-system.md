@@ -100,7 +100,8 @@ host's `onResize` calls it with the pane width. The smoke suite drives the same 
   Scripts, Catalogue) and a 3 × 2 grid of illustrated cards with the live count.
 - Each card is a generated dusk scene (gradient sky, sun, skyline, water) with a per-kind overlay:
   an A/B seam for transitions, grade bars for effects, type blocks for titles/text, a caption bar,
-  palette bands, a waveform, a widget frame or a tool ring. Favourites keep the gold star.
+  palette bands, a drawn family icon for sounds, a widget frame or a tool ring. Favourites keep the
+  gold star.
 - The `SÉLECTION` preview sheet under the grid shows the name, kind and tags, the same scene
   miniature, the duration/side/strength controls and the one primary **Ajouter à la timeline** action.
 

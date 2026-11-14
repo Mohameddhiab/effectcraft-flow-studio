@@ -181,13 +181,19 @@ panel and are not duplicated into packs; user styles, text animations and backgr
   Figma export: a `COLLECTION` eyebrow, the **Bibliothèque créative** title, a search field with a drawn
   magnifier and `⌘K`, eight category chips (Titres, Effets, Transitions, Dégradés, Sons, Favoris,
   Scripts, Catalogue), a 3 × 2 grid of illustrated cards and a `SÉLECTION` preview sheet with the
-  duration/side/strength controls and **Ajouter à la timeline**. Double-click a card or use the button;
+  duration/side/strength controls, **Ajouter à la timeline** and **Aperçu**. Double-click a card or use the button;
   **★ Favori** keeps it. Categories Titles, Effects, Transitions (18), Generators, Audio, Favorites and
   AE Scripts; the pager shows six cards per page.
   Titles land at the playhead with their animation; effects go on the selected layers (or a new adjustment layer
   when nothing is selected); transitions go on the start/end of the selected layers (overlap two clips and put
   a transition on the top one); generators land at the playhead (gradients at the bottom); audio adds sounds at
   the playhead or sets levels (fade in/out, -12 dB, +6 dB, mute) on the selected layers.
+- **Flow Preview** (Library ▸ **Aperçu**): shows what the selected item looks like without touching your
+  composition. It builds the item into a temporary comp named `Flow Preview` (a stable identifier, never
+  localized, sized after your comp) and opens it in the viewer; while the preview is open every screen keeps
+  building into your comp — the scratch comp is never a build target. **Appliquer l'aperçu** re-runs the same
+  item into your comp in one undo group (the exact code path **Ajouter** runs — nothing is copied across comps)
+  and removes the preview; **Fermer l'aperçu** just removes it and brings your comp back to the viewer.
 - **Catalogue** (`Library ▸ Catalogue`): 525 validated, data-driven presets (titles, 25 UI widgets, text
   animations, transitions, effects, gradients, palettes, captions, sounds, tools) filtered by kind and family,
   searchable, with drawn thumbnails, recents and favourites. Applying a card is one undo step named `Flow: …`,
@@ -204,8 +210,14 @@ panel and are not duplicated into packs; user styles, text animations and backgr
   Blur In/Out, Fade In/Out, Pixel Reveal, Glitch, Old Film, Teal & Orange, Heat Wave, Echo Trail, Vibrance Pop),
   with strength, duration, start (layer start / playhead / layer end) and easing. All named `Flow: …`.
 - **Sounds**: 84 original CC0 sound effects in `assets/sfx-pack` (synthesised by
-  `scripts/build_sfx_pack.py`; `sfx.pack.list` validates and serves them), each with 64 waveform peaks drawn in
-  the panel. The 20 effects synthesised by `overlay/crates/flow/src/sfx.rs` remain the fallback when the pack is
+  `scripts/build_sfx_pack.py`; `sfx.pack.list` validates and serves them), organised in twelve families. The
+  Library draws one icon per family instead of one generic waveform: motion streaks for Whoosh & Transition, a
+  burst for Impact & Hit, stepping bars for Riser & Build, a falling dash into a heavy low bar for Drop & Bass,
+  a click ripple for UI & Click, a bell for Notification & Chime, a four-point star for Magic & Sparkle,
+  displaced bars for Glitch & Digital, a clapperboard for Camera & Foley, layered pads for Ambience, a bubble
+  for Cartoon & Pop and a stepped bolt for Sci-Fi & Laser. Sounds without a category — the audio tools and the
+  user's own files — keep the waveform. The Sounds tab still draws the 64 waveform peaks of the selected sound.
+  The 20 effects synthesised by `overlay/crates/flow/src/sfx.rs` remain the fallback when the pack is
   absent. Add at the playhead or at the start of each selected layer. Famous branded/meme sounds are other
   people's recordings and are not bundled: put the ones you own in a folder and use **Scan my folder**.
 
@@ -237,11 +249,12 @@ The helper speaks one JSON request per line on 127.0.0.1:9890. The panel uses `s
   pane-resize redraw (**128 tests**). The app-level changes and these tests live in the development
   fork; this repository ships the panel, the overlay and the smoke suite.
 - `flow-install/tests/smoke-test.jsx` drives the real panel in EffectCraft through
-  `effectcraft-cli`: **235 checks**, including the welcome screen, five top tabs, one primary action
+  `effectcraft-cli`: **246 checks**, including the welcome screen, five top tabs, one primary action
   per leaf screen, English/Arabic switching, dark/light themes, library grid and paging, eight style
   thumbnails, pack file round-trip, ASS karaoke tags, beat markers, AE scripts, Arabic RTL captions,
   the 84-sound pack, the silence profiles, the Whisper check, the UI widget catalogue, the token
-  skin on every button, the re-wrapped multiline notes and the shared action-row rhythm.
+  skin on every button, the re-wrapped multiline notes, the Flow Preview comp flow and the
+  per-family sound icons.
   Run `scripts/build_steps.ps1`, start the helper, then run the steps with `effectcraft-cli run`
   (see `scripts/run_smoke_test.ps1`).
 - The visual record is produced by the ignored `flow_studio_panel_snapshot` test in the development
@@ -268,10 +281,9 @@ offers before building the live preview:
 - The engine `app.version` string reads `26.0 (EffectCraft 0.18.0)` but the binary is the current
   0.23.1 build; the two version numbers are unrelated.
 
-This is the basis for the planned "Flow Preview" flow: a temporary preview comp shown in the
-viewer (and/or as an in-panel PNG), an **Apply** that copies it into the user's comp in one undo
-group, and a **Close** that deletes the preview comp — the user's comp is never touched before
-Apply.
+The shipped "Flow Preview" flow builds on this: a temporary preview comp opens in the viewer, an
+**Apply** re-runs the same item into the user's comp in one undo group, and a **Close** deletes the
+preview comp — the user's comp is never touched before Apply.
 
 ## Limits and untested areas
 

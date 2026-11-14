@@ -8,7 +8,17 @@
 - Notes & rhythm: every multiline static note (20 of them) re-wraps itself when the dock width or
   the language changes (`note()` / `setNote()` / `refreshNotes()` — this host never re-wraps static
   text), button rows share an 8 pt spacing rhythm and the four caption actions split into a 2×2
-  block so they stop ellipsizing on narrow docks. Smoke suite: 235 checks.
+  block so they stop ellipsizing on narrow docks.
+- Live preview (Library ▸ Aperçu): a temporary comp named « Flow Preview » shows the selected item in
+  the viewer without touching your composition — every screen keeps building into your comp while it
+  is open; **Appliquer l'aperçu** re-runs the same item into your comp in one undo group (the exact
+  code path **Ajouter à la timeline** runs, nothing is copied across comps) and closes the preview,
+  **Fermer l'aperçu** just deletes the scratch comp.
+- Sound icons: the twelve sound families each draw their own glyph in the Library (motion streaks for
+  Whoosh & Transition, a burst for Impact & Hit, a bell for Notification & Chime, a clapperboard for
+  Camera & Foley, a bolt for Sci-Fi & Laser…) instead of one generic waveform; sounds without a
+  category — the audio tools and the user's own files — keep the waveform.
+- Smoke suite: 246 checks (+ the Flow Preview flow and the per-family sound icons).
 - Live-instance probe (2026-11-11): on a live 0.23.1 instance the scripting host offers
   `comp.saveFrameToPng(time, file)` (real PNG render, ~9 ms/frame at 128×72) and
   `comp.openInViewer()` (opens the comp in the viewer, verified by screenshot) — the basis for the
