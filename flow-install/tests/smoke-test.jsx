@@ -710,6 +710,25 @@ function pump(n) {
     check("v3 style tile fills the editor", !!styleNameField, "no Karaoke style name");
   }
 
+  // 2b. Sound icons: each of the twelve sound families draws its own glyph; sounds without a
+  // category (the audio tools, the user's own files) keep the generic waveform.
+  var sfxFams = ["Whoosh & Transition", "Impact & Hit", "Riser & Build", "Drop & Bass", "UI & Click",
+    "Notification & Chime", "Magic & Sparkle", "Glitch & Digital", "Camera & Foley", "Ambience",
+    "Cartoon & Pop", "Sci-Fi & Laser"];
+  var sfxWant = ["whoosh", "impact", "riser", "drop", "click", "chime", "sparkle", "glitch", "foley", "ambience", "cartoon", "laser"];
+  var sfxGot = [];
+  for (var sfxF = 0; sfxF < sfxFams.length; sfxF++) sfxGot.push(F.sfxIconKey({ category: sfxFams[sfxF] }));
+  check("v3 12 sound families map to 12 distinct icons", sfxGot.join("|") === sfxWant.join("|"), sfxGot.join("|"));
+  check("v3 sounds without a category keep the waveform", F.sfxIconKey({}) === "wave", F.sfxIconKey({}));
+  libGo("Audio");
+  var sIcon = "wave";
+  var sShown = F.libShown();
+  for (var sqi = 0; sqi < sShown.length; sqi++) {
+    var sik = F.sfxIconKey(sShown[sqi]);
+    if (sik !== "wave") { sIcon = sik; break; }
+  }
+  check("v3 pack sounds show a category icon", sIcon !== "wave", sIcon + " of " + sShown.length);
+
   // 3. Preset pack: a real JSON file written by the helper, then loaded back.
   button("Export pack").onClick();
   var packPath = F.lastPackPath();

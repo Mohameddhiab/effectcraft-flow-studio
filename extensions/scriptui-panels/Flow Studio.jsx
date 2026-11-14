@@ -6110,6 +6110,7 @@ function catRemoveItem(item, comp, layers) {
           cat: "Audio",
           name: s.name,
           sub: s.category,
+          category: s.category,
           run: function (ctx) {
             sfxPlace(ctx.comp, { name: s.name, path: s.path }, ctx.comp.time);
             return "Sound \"" + s.name + "\" added at the playhead.";
@@ -6733,14 +6734,8 @@ catLibraryRelabel();
         g.fillPath(colorBrush(g, [gc[0], gc[1], gc[2], 0.16 + q * 0.07]));
       }
     } else if (kind === "sfx" || (it && it.cat === "Audio")) {
-      var bars = 26;
-      var mid = y + Math.floor(h * 0.52);
-      for (var sb = 0; sb < bars; sb++) {
-        var amp = Math.abs(Math.sin(sb * 0.7 + ((seed >>> (sb % 20)) % 10) * 0.3));
-        var bh2 = Math.max(1, Math.round(amp * h * 0.26));
-        g.newPath(); g.rectPath(Math.round(x + (sb + 0.5) * (w / bars)), mid - bh2, Math.max(1, Math.round(w / bars) - 2), bh2 * 2);
-        g.fillPath(colorBrush(g, [t[0], t[1], t[2], 0.85]));
-      }
+      var isz = Math.max(10, Math.floor(Math.min(w, hz - y) * 0.6));
+      drawSfxIcon(g, sfxIconKey(it, citem), x + Math.floor((w - isz) / 2), y + Math.floor((hz - y - isz) / 2), isz, isz, t, 0.85);
     } else if (kind === "widgets") {
       g.newPath(); g.rectPath(x + Math.floor(w * 0.20), y + Math.floor(h * 0.26), Math.floor(w * 0.60), Math.floor(h * 0.48)); g.fillPath(colorBrush(g, [0.05, 0.06, 0.10, 0.6]));
       g.newPath(); g.rectPath(x + Math.floor(w * 0.20), y + Math.floor(h * 0.26), Math.floor(w * 0.60), 2); g.fillPath(colorBrush(g, accent));
@@ -6752,6 +6747,147 @@ catLibraryRelabel();
       } catch (e3) {}
     } else {
       g.newPath(); g.rectPath(x + Math.floor(w * 0.15), y + Math.floor(h * 0.20), Math.floor(w * 0.70), 2); g.fillPath(colorBrush(g, accent));
+    }
+  }
+
+  // Sound icons: one drawn glyph per sound family (the twelve pack categories) plus the generic
+  // waveform for sounds that carry no category — the audio tools and the user's own files. Every
+  // glyph is composed from the primitives this host offers (rects, ellipses, one stroke) and is
+  // tinted from the item colour, so it sits naturally on the card scene and on the sheet thumb.
+  function sfxIconKey(it, citem) {
+    var fam = "";
+    if (citem && citem.family) fam = String(citem.family);
+    else if (it && it.category) fam = String(it.category);
+    if (!fam && libSounds.length) {
+      try {
+        var entry = catSfxEntry(citem || it);
+        if (entry && entry.category) fam = String(entry.category);
+      } catch (eSfxFam) {}
+    }
+    if (fam.indexOf("Whoosh") >= 0) return "whoosh";
+    if (fam.indexOf("Impact") >= 0) return "impact";
+    if (fam.indexOf("Riser") >= 0) return "riser";
+    if (fam.indexOf("Drop") >= 0 || fam.indexOf("Bass") >= 0) return "drop";
+    if (fam.indexOf("UI") >= 0 || fam.indexOf("Click") >= 0) return "click";
+    if (fam.indexOf("Notification") >= 0 || fam.indexOf("Chime") >= 0) return "chime";
+    if (fam.indexOf("Magic") >= 0 || fam.indexOf("Sparkle") >= 0) return "sparkle";
+    if (fam.indexOf("Glitch") >= 0 || fam.indexOf("Digital") >= 0) return "glitch";
+    if (fam.indexOf("Camera") >= 0 || fam.indexOf("Foley") >= 0) return "foley";
+    if (fam.indexOf("Ambience") >= 0) return "ambience";
+    if (fam.indexOf("Cartoon") >= 0 || fam.indexOf("Pop") >= 0) return "cartoon";
+    if (fam.indexOf("Sci-Fi") >= 0 || fam.indexOf("Laser") >= 0) return "laser";
+    return "wave";
+  }
+
+  function drawSfxIcon(g, key, x, y, w, h, t, alpha) {
+    var a = alpha === undefined ? 1 : alpha;
+    var cx = x + Math.floor(w / 2), cy = y + Math.floor(h / 2);
+    function bar(rx, ry, rw, rh, ra) {
+      g.newPath();
+      g.rectPath(rx, ry, Math.max(1, rw), Math.max(1, rh));
+      g.fillPath(colorBrush(g, [t[0], t[1], t[2], a * ra]));
+    }
+    function dot(dx, dy, ds, da) {
+      try {
+        g.newPath();
+        g.ellipsePath(dx, dy, Math.max(1, ds), Math.max(1, ds));
+        g.fillPath(colorBrush(g, [t[0], t[1], t[2], a * da]));
+      } catch (eDot) { bar(dx, dy, Math.max(1, ds), Math.max(1, ds), da); }
+    }
+    if (key === "whoosh") {
+      // Motion streaks: three dashes, each one shorter and higher than the last.
+      bar(x + 3, y + Math.floor(h * 0.62), Math.floor(w * 0.70), 2, 0.9);
+      bar(x + Math.floor(w * 0.22), y + Math.floor(h * 0.40), Math.floor(w * 0.58), 2, 0.62);
+      bar(x + Math.floor(w * 0.42), y + Math.floor(h * 0.18), Math.floor(w * 0.44), 2, 0.4);
+    } else if (key === "impact") {
+      // Burst: a filled core with four long rays and four corner sparks.
+      dot(cx - 3, cy - 3, 6, 0.95);
+      bar(cx - 1, y + 3, 2, Math.floor(h * 0.16), 0.8);
+      bar(cx - 1, y + h - 3 - Math.floor(h * 0.16), 2, Math.floor(h * 0.16), 0.8);
+      bar(x + 3, cy - 1, Math.floor(w * 0.16), 2, 0.8);
+      bar(x + w - 3 - Math.floor(w * 0.16), cy - 1, Math.floor(w * 0.16), 2, 0.8);
+      dot(x + 7, y + 7, 2, 0.55); dot(x + w - 9, y + 7, 2, 0.55);
+      dot(x + 7, y + h - 9, 2, 0.55); dot(x + w - 9, y + h - 9, 2, 0.55);
+    } else if (key === "riser") {
+      // Build: three bars stepping up towards the tallest one.
+      bar(x + 4, y + Math.floor(h * 0.66), Math.floor(w * 0.16), Math.floor(h * 0.30), 0.55);
+      bar(x + Math.floor(w * 0.42), y + Math.floor(h * 0.46), Math.floor(w * 0.16), Math.floor(h * 0.50), 0.75);
+      bar(x + w - 4 - Math.floor(w * 0.16), y + Math.floor(h * 0.22), Math.floor(w * 0.16), Math.floor(h * 0.74), 0.95);
+    } else if (key === "drop") {
+      // Fall: two thin dashes running down into a heavy low bar.
+      bar(x + 4, cy - 1, Math.floor(w * 0.30), 2, 0.5);
+      bar(x + Math.floor(w * 0.40), y + Math.floor(h * 0.40), Math.floor(w * 0.30), 2, 0.7);
+      bar(x + 4, y + Math.floor(h * 0.72), w - 8, 3, 0.95);
+    } else if (key === "click") {
+      // Click ripple: a small core with radiating ticks.
+      dot(cx - 3, cy - 3, 6, 0.95);
+      bar(cx - 1, y + 2, 2, 4, 0.6);
+      bar(cx - 1, y + h - 6, 2, 4, 0.6);
+      bar(x + 2, cy - 1, 4, 2, 0.6);
+      bar(x + w - 6, cy - 1, 4, 2, 0.6);
+      dot(x + 7, y + 7, 2, 0.4); dot(x + w - 9, y + h - 9, 2, 0.4);
+    } else if (key === "chime") {
+      // Bell: a knob, a dome, a lip and a clapper.
+      dot(cx - 2, y + Math.floor(h * 0.12), 4, 0.85);
+      try {
+        g.newPath();
+        g.ellipsePath(cx - Math.floor(w * 0.26), y + Math.floor(h * 0.24), Math.floor(w * 0.52), Math.floor(h * 0.36));
+        g.fillPath(colorBrush(g, [t[0], t[1], t[2], a * 0.8]));
+      } catch (eBell) {
+        bar(cx - Math.floor(w * 0.26), y + Math.floor(h * 0.24), Math.floor(w * 0.52), Math.floor(h * 0.36), 0.8);
+      }
+      bar(x + Math.floor(w * 0.20), y + Math.floor(h * 0.56), Math.floor(w * 0.60), 3, 0.9);
+      dot(cx - 2, y + Math.floor(h * 0.70), 4, 0.75);
+    } else if (key === "sparkle") {
+      // Four-point star with two satellite sparks.
+      bar(cx - 1, y + 4, 2, h - 8, 0.95);
+      bar(x + 4, cy - 1, w - 8, 2, 0.95);
+      dot(x + w - 10, y + 6, 3, 0.6);
+      dot(x + 6, y + h - 10, 3, 0.6);
+    } else if (key === "glitch") {
+      // Displaced bars: the middle one jumps to the right.
+      bar(x + 4, y + Math.floor(h * 0.24), Math.floor(w * 0.48), 3, 0.85);
+      bar(x + Math.floor(w * 0.42), y + Math.floor(h * 0.46), Math.floor(w * 0.54), 3, 0.95);
+      bar(x + 4, y + Math.floor(h * 0.68), Math.floor(w * 0.40), 3, 0.65);
+      dot(x + w - 10, y + Math.floor(h * 0.20), 3, 0.5);
+    } else if (key === "foley") {
+      // Clapperboard: a striped bar on top of a board.
+      bar(x + 4, y + Math.floor(h * 0.22), w - 8, Math.floor(h * 0.16), 0.9);
+      bar(x + Math.floor(w * 0.16), y + Math.floor(h * 0.24), 2, Math.floor(h * 0.12), 0.35);
+      bar(x + Math.floor(w * 0.42), y + Math.floor(h * 0.24), 2, Math.floor(h * 0.12), 0.35);
+      bar(x + Math.floor(w * 0.68), y + Math.floor(h * 0.24), 2, Math.floor(h * 0.12), 0.35);
+      bar(x + 4, y + Math.floor(h * 0.44), w - 8, Math.floor(h * 0.38), 0.55);
+    } else if (key === "ambience") {
+      // Layered pads: three wide lines at different depths.
+      bar(x + 3, y + Math.floor(h * 0.24), w - 6, 2, 0.9);
+      bar(x + 8, y + Math.floor(h * 0.48), w - 16, 2, 0.6);
+      bar(x + 5, y + Math.floor(h * 0.72), w - 10, 2, 0.38);
+    } else if (key === "cartoon") {
+      // Bubble: an outlined circle drifting off two small dots.
+      try {
+        g.newPath();
+        g.ellipsePath(x + Math.floor(w * 0.16), y + Math.floor(h * 0.12), Math.floor(w * 0.58), Math.floor(h * 0.58));
+        g.strokePath(colorPen(g, [t[0], t[1], t[2], a * 0.95], 2));
+      } catch (eBub) {
+        bar(x + Math.floor(w * 0.16), y + Math.floor(h * 0.40), Math.floor(w * 0.58), 2, 0.9);
+      }
+      dot(x + Math.floor(w * 0.66), y + Math.floor(h * 0.62), 4, 0.7);
+      dot(x + Math.floor(w * 0.76), y + Math.floor(h * 0.78), 3, 0.45);
+    } else if (key === "laser") {
+      // Bolt: a jagged, stepped zigzag running down.
+      bar(cx + 1, y + 3, 2, Math.floor(h * 0.24), 0.9);
+      bar(cx - Math.floor(w * 0.16), y + Math.floor(h * 0.26), Math.floor(w * 0.24), 2, 0.75);
+      bar(cx - Math.floor(w * 0.16) - 1, y + Math.floor(h * 0.32), 2, Math.floor(h * 0.24), 0.75);
+      bar(cx - Math.floor(w * 0.16), y + Math.floor(h * 0.56), Math.floor(w * 0.24), 2, 0.6);
+      bar(cx - Math.floor(w * 0.16) - 1, y + Math.floor(h * 0.60), 2, h - Math.floor(h * 0.60) - 3, 0.6);
+    } else {
+      // Unknown category (audio tools, the user's own files): the generic waveform.
+      var wbars = [0.3, 0.62, 0.95, 0.45, 0.78, 0.34];
+      var wstep = Math.max(3, Math.floor(w / 10));
+      for (var wi = 0; wi < wbars.length; wi++) {
+        var wbh = Math.max(2, Math.round((h - 6) * wbars[wi]));
+        bar(x + 3 + wi * wstep, y + h - 3 - wbh, Math.max(2, Math.floor(wstep * 0.55)), wbh, 0.85);
+      }
     }
   }
 
@@ -6777,13 +6913,7 @@ catLibraryRelabel();
       return;
     }
     if (kind === "sfx" || (it && it.cat === "Audio")) {
-      var bars = [0.3, 0.62, 0.95, 0.45, 0.78, 0.34];
-      for (i = 0; i < bars.length; i++) {
-        var bh = Math.max(3, Math.round((h - 12) * bars[i]));
-        g.newPath();
-        g.rectPath(x + 5 + i * 4, y + h - 6 - bh, 2, bh);
-        g.fillPath(colorBrush(g, [t[0], t[1], t[2], 0.85]));
-      }
+      drawSfxIcon(g, sfxIconKey(it, citem), x, y, w, h, t, 1);
       return;
     }
     if (kind === "palettes") {
@@ -7313,6 +7443,7 @@ catLibraryRelabel();
     notes: function () { return NOTES; },
     capActions: capActions,
     previewRow: function () { return libPreviewRow.visible; },
+    sfxIconKey: sfxIconKey,
     tabStripWidth: function () {
       var total = 0;
       for (var i = 0; i < tabs.children.length; i++) {
