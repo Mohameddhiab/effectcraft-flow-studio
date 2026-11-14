@@ -2219,6 +2219,12 @@ function catRemoveItem(item, comp, layers) {
       "packHint": "Un seul fichier pour tout votre studio : animations de texte, fonds, styles de sous-titres et r\u00e9glages.",
       "packHelp": "Collez le JSON dans la zone, ou indiquez le chemin d'un fichier .json puis Chargez.",
       "libraryHelp": "Double-cliquez une vignette pour l'ajouter directement \u00e0 la timeline.",
+      "previewApply": "Appliquer l'aper\u00e7u",
+      "previewClose": "Fermer l'aper\u00e7u",
+      "previewReady": "Aper\u00e7u \u00ab Flow Preview \u00bb ouvert dans le visionneur : Appliquer le copie dans votre comp, Fermer le supprime.",
+      "previewApplied": "Aper\u00e7u appliqu\u00e9 dans votre comp (un seul annuler).",
+      "previewClosed": "Aper\u00e7u ferm\u00e9.",
+      "previewNone": "Aucun aper\u00e7u en cours.",
       "helperTitle": "Guide de d\u00e9marrage & Connexion Helper",
       "helperGuide": "Pour utiliser les fonctions intelligentes de Flow Studio (analyse audio, silence, sous-titres Whisper, tempo) :\n\n1. Ouvrez Pr\u00e9f\u00e9rences > Scripts et expressions, puis cochez \u00ab Autoriser les scripts \u00e0 \u00e9crire des fichiers et acc\u00e9der au r\u00e9seau \u00bb.\n2. D\u00e9marrez le helper dans un terminal : effectcraft-flow-helper serve",
       "captionFile": "Fichier SRT / VTT",
@@ -2264,6 +2270,12 @@ function catRemoveItem(item, comp, layers) {
       "packHint": "One file for the whole studio: text animations, backgrounds, caption styles and settings.",
       "packHelp": "Paste the JSON below, or type the path of a .json file and press Load.",
       "libraryHelp": "Double-click a tile to add it straight to the timeline.",
+      "previewApply": "Apply preview",
+      "previewClose": "Close preview",
+      "previewReady": "\u201cFlow Preview\u201d is open in the viewer: Apply copies it into your comp, Close deletes it.",
+      "previewApplied": "Preview applied to your comp (one undo).",
+      "previewClosed": "Preview closed.",
+      "previewNone": "No preview is open.",
       "helperTitle": "Setup guide & helper connection",
       "helperGuide": "To use Flow Studio's smart features (audio analysis, silence, Whisper captions, tempo):\n\n1. Open Preferences > Scripts & Expressions and tick \u201cAllow scripts to write files and access the network\u201d.\n2. Start the helper in a terminal: effectcraft-flow-helper serve",
       "captionFile": "SRT / VTT file",
@@ -2316,6 +2328,12 @@ function catRemoveItem(item, comp, layers) {
       "packHint": "\u0645\u0644\u0641 \u0648\u0627\u062d\u062f \u0644\u0643\u0644 \u0627\u0644\u0625\u0639\u062f\u0627\u062f\u0627\u062a: \u062d\u0631\u0643\u0627\u062a \u0627\u0644\u0646\u0635\u060c \u0627\u0644\u062e\u0644\u0641\u064a\u0627\u062a\u060c \u0623\u0646\u0645\u0627\u0637 \u0627\u0644\u062a\u0631\u062c\u0645\u0627\u062a \u0648\u0627\u0644\u0625\u0639\u062f\u0627\u062f\u0627\u062a.",
       "packHelp": "\u0627\u0644\u0635\u0642 JSON \u0641\u064a \u0627\u0644\u0645\u0633\u0627\u062d\u0629\u060c \u0623\u0648 \u0623\u062f\u062e\u0644 \u0645\u0633\u0627\u0631 \u0645\u0644\u0641 .json \u062b\u0645 \u0627\u0636\u063a\u0637 \u062a\u062d\u0645\u064a\u0644.",
       "libraryHelp": "\u0627\u0646\u0642\u0631 \u0646\u0642\u0631\u064b\u0627 \u0645\u0632\u062f\u0648\u062c\u064b\u0627 \u0639\u0644\u0649 \u0628\u0637\u0627\u0642\u0629 \u0644\u0625\u0636\u0627\u0641\u062a\u0647\u0627 \u0625\u0644\u0649 \u0627\u0644\u062e\u0637 \u0627\u0644\u0632\u0645\u0646\u064a.",
+      "previewApply": "\u062a\u0637\u0628\u064a\u0642 \u0627\u0644\u0645\u0639\u0627\u064a\u0646\u0629",
+      "previewClose": "\u0625\u063a\u0644\u0627\u0642 \u0627\u0644\u0645\u0639\u0627\u064a\u0646\u0629",
+      "previewReady": "\u0627\u0644\u0645\u0639\u0627\u064a\u0646\u0629 \u00ab Flow Preview \u00bb \u0645\u0641\u062a\u0648\u062d\u0629 \u0641\u064a \u0627\u0644\u0639\u0627\u0631\u0636: \u062a\u0637\u0628\u064a\u0642 \u064a\u0646\u0633\u062e\u0647\u0627 \u0625\u0644\u0649 \u062a\u0631\u0643\u064a\u0628\u062a\u0643\u060c \u0648\u0625\u063a\u0644\u0627\u0642 \u064a\u062d\u0630\u0641\u0647\u0627.",
+      "previewApplied": "\u062a\u0645 \u062a\u0637\u0628\u064a\u0642 \u0627\u0644\u0645\u0639\u0627\u064a\u0646\u0629 \u0641\u064a \u062a\u0631\u0643\u064a\u0628\u062a\u0643 (\u062a\u0631\u0627\u062c\u0639 \u0648\u0627\u062d\u062f).",
+      "previewClosed": "\u0623\u064f\u063a\u0644\u0642\u062a \u0627\u0644\u0645\u0639\u0627\u064a\u0646\u0629.",
+      "previewNone": "\u0644\u0627 \u062a\u0648\u062c\u062f \u0645\u0639\u0627\u064a\u0646\u0629 \u0645\u0641\u062a\u0648\u062d\u0629.",
       "helperTitle": "\u062f\u0644\u064a\u0644 \u0627\u0644\u0628\u062f\u0621 \u0648\u0627\u0644\u0627\u062a\u0635\u0627\u0644 \u0628\u0627\u0644\u0645\u0633\u0627\u0639\u062f",
       "helperGuide": "\u0644\u0627\u0633\u062a\u062e\u062f\u0627\u0645 \u0648\u0638\u0627\u0626\u0641 Flow Studio \u0627\u0644\u0630\u0643\u064a\u0629 (\u062a\u062d\u0644\u064a\u0644 \u0627\u0644\u0635\u0648\u062a\u060c \u0627\u0644\u0635\u0645\u062a\u060c \u062a\u0631\u062c\u0645\u0627\u062a Whisper\u060c \u0627\u0644\u0625\u064a\u0642\u0627\u0639):\n\n1. \u0627\u0641\u062a\u062d \u0627\u0644\u062a\u0641\u0636\u064a\u0644\u0627\u062a > \u0627\u0644\u0633\u0643\u0631\u064a\u0628\u062a\u0627\u062a \u0648\u0627\u0644\u062a\u0639\u0628\u064a\u0631\u0627\u062a \u0648\u0641\u0639\u0651\u0644 \u0627\u0644\u0633\u0645\u0627\u062d \u0644\u0644\u0633\u0643\u0631\u064a\u0628\u062a\u0627\u062a \u0628\u0627\u0644\u0643\u062a\u0627\u0628\u0629 \u0648\u0627\u0644\u0648\u0635\u0648\u0644 \u0625\u0644\u0649 \u0627\u0644\u0634\u0628\u0643\u0629.\n2. \u0634\u063a\u0651\u0644 \u0627\u0644\u0645\u0633\u0627\u0639\u062f \u0641\u064a \u0627\u0644\u0637\u0631\u0641\u064a\u0629: effectcraft-flow-helper serve",
       "captionFile": "\u0645\u0644\u0641 SRT / VTT",
@@ -2566,8 +2584,20 @@ function catRemoveItem(item, comp, layers) {
     } catch (e) {}
   }
 
+  // The temporary preview comp ("Flow Preview", opened from the Library) is never a build target:
+  // while it is open and the user's comp is still in the project, every screen keeps building into
+  // that comp instead — even though the viewer shows the preview and made it the active item. The
+  // name is a stable identifier, never localized, so the redirect always matches.
+  var PREVIEW_NAME = "Flow Preview";
+  var previewUser = null;
+
   function activeComp() {
     var c = app.project.activeItem;
+    if (c instanceof CompItem && c.name === PREVIEW_NAME && previewFind()) {
+      // The viewer shows the scratch comp: builds keep targeting the user's comp, or nothing when
+      // there is none — the scratch comp itself is never a build target.
+      return previewUser || null;
+    }
     return c instanceof CompItem ? c : null;
   }
 
@@ -6990,12 +7020,27 @@ catLibraryRelabel();
   var libSide = dropdown(libraryTab, "Transition at", ["Start of layer", "End of layer", "Both"], 0);
   var libStrength = slider(libraryTab, "Effect strength", 60, 0, 100);
   var libColor = field(libraryTab, "Solid colour", "#4DA6C8", 90);
+  // Two 2-button rows keep every action full-width on a narrow dock; the preview row appears only
+  // while a Flow Preview comp is open.
   var libButtons = libraryTab.add("group");
+  libButtons.orientation = "column";
   libButtons.alignment = ["fill", "top"];
-  var libAdd = addBtn(libButtons, "Ajouter à la timeline", "Add to timeline", true);
-  var libStar = addBtn(libButtons, "★ Favori", "★ Favorite", false);
-  var libRemove = addBtn(libButtons, "Retirer", "Remove", false, { kind: "danger" });
+  libButtons.alignChildren = ["fill", "top"];
+  libButtons.spacing = 4;
+  var libAddRow = libButtons.add("group");
+  libAddRow.alignment = ["fill", "top"];
+  var libAdd = addBtn(libAddRow, "Ajouter à la timeline", "Add to timeline", true);
+  var libPreviewBtn = addBtn(libAddRow, "Aperçu", "Preview", false);
+  var libFavRow = libButtons.add("group");
+  libFavRow.alignment = ["fill", "top"];
+  var libStar = addBtn(libFavRow, "★ Favori", "★ Favorite", false);
+  var libRemove = addBtn(libFavRow, "Retirer", "Remove", false, { kind: "danger" });
   libRemove.visible = false;
+  var libPreviewRow = libButtons.add("group");
+  libPreviewRow.alignment = ["fill", "top"];
+  var libApplyPreviewBtn = addBtn(libPreviewRow, "Appliquer l'aperçu", "Apply preview", false);
+  var libClosePreviewBtn = addBtn(libPreviewRow, "Fermer l'aperçu", "Close preview", false, { kind: "ghost" });
+  libPreviewRow.visible = false;
   var libHelp = libraryTab.add("statictext", undefined, tr("libraryHelp"), { multiline: true });
   libHelp.alignment = ["fill", "top"];
   note(libHelp, "libraryHelp");
@@ -7081,6 +7126,108 @@ catLibraryRelabel();
     say(msg);
   }
 
+  // ---- Temporary preview comp -----------------------------------------------------------------
+  // The live preview answers "what does this look like?" without touching the user's comp: the
+  // item builds into a scratch comp that opens in the viewer, Apply re-runs the same item into the
+  // user's comp inside one undo group, Close deletes the scratch comp. Apply never copies layers
+  // across comps — it re-uses the exact code path "Add to timeline" runs, so what the preview
+  // showed is what the comp gets.
+  function previewButtons(on) {
+    if (libPreviewRow.visible === on) return;
+    libPreviewRow.visible = on;
+    try { ui.layout.layout(true); } catch (eLayout) {}
+  }
+
+  function previewFind() {
+    for (var i = 1; i <= app.project.numItems; i++) {
+      var c = app.project.item(i);
+      if (c instanceof CompItem && c.name === PREVIEW_NAME) return c;
+    }
+    return null;
+  }
+
+  function previewDiscard() {
+    var c = previewFind();
+    if (c) c.remove();
+  }
+
+  function libPreviewOpen() {
+    var it = libSelectedItem();
+    if (!it) return fail("Choisissez un élément d'abord.");
+    previewUser = activeComp();
+    previewDiscard();
+    var pcomp;
+    try {
+      pcomp = app.project.items.addComp(PREVIEW_NAME,
+        previewUser ? previewUser.width : 1920, previewUser ? previewUser.height : 1080,
+        previewUser ? previewUser.pixelAspect : 1,
+        previewUser ? Math.max(4, previewUser.duration) : 6,
+        previewUser ? Math.round(previewUser.frameRate) || 30 : 30);
+      var pctx = { comp: pcomp, layers: pcomp.selectedLayers, dur: Math.max(0.05, num(libDur.text, 0.5)), side: libSide.selection ? libSide.selection.index : 0, k: libStrength.get() / 100 };
+      app.beginUndoGroup("Flow Preview");
+      var msg;
+      try {
+        msg = it.run(pctx);
+      } finally {
+        app.endUndoGroup();
+      }
+    } catch (e) {
+      previewDiscard();
+      previewButtons(false);
+      return fail("Aperçu : " + String(e.message || e));
+    }
+    // The viewer may be unavailable (headless runs); the preview still stands without it.
+    try { pcomp.openInViewer(); } catch (eView) {}
+    previewButtons(true);
+    say(tr("previewReady"));
+    return msg;
+  }
+
+  function libPreviewApply() {
+    if (!previewFind()) {
+      previewButtons(false);
+      return fail(tr("previewNone"));
+    }
+    var it = libSelectedItem();
+    if (!it) return fail("Choisissez un élément d'abord.");
+    // The viewer shows the preview comp, so `activeComp()` redirects to the user's comp; fall back
+    // to the preview comp's stored owner if that one is gone.
+    var target = activeComp() || previewUser;
+    if (!target) return fail("Open a composition first.");
+    var ctx = { comp: target, layers: target.selectedLayers, dur: Math.max(0.05, num(libDur.text, 0.5)), side: libSide.selection ? libSide.selection.index : 0, k: libStrength.get() / 100 };
+    if (it.catalogId) {
+      var item = catById(it.catalogId);
+      var state = item ? catEnabled(item, ctx.layers) : { ok: false, reason: catTr("unavailable") };
+      if (!state.ok) return fail(state.reason);
+    } else if (it.disabled) {
+      return fail(it.disabledReason || catTr("unavailable"));
+    }
+    app.beginUndoGroup("Flow Apply: " + it.name);
+    var msg;
+    try {
+      msg = it.run(ctx);
+    } catch (e2) {
+      app.endUndoGroup();
+      return fail(String(e2.message || e2));
+    }
+    app.endUndoGroup();
+    previewDiscard();
+    previewButtons(false);
+    if (it.catalogId) catRemember(it.catalogId);
+    try { target.openInViewer(); } catch (eViewer) {}
+    say(tr("previewApplied"));
+    return msg;
+  }
+
+  function libPreviewClose() {
+    previewDiscard();
+    previewButtons(false);
+    if (previewUser) {
+      try { previewUser.openInViewer(); } catch (eViewer) {}
+    }
+    say(tr("previewClosed"));
+  }
+
   function libToggleStar() {
     var it = libSelectedItem();
     if (!it) return fail("Choisissez un élément d'abord.");
@@ -7102,6 +7249,9 @@ catLibraryRelabel();
   libCat.onChange = libRefresh;
   libSearch.onChanging = libRefresh;
   libAdd.onClick = libRun;
+  libPreviewBtn.onClick = libPreviewOpen;
+  libApplyPreviewBtn.onClick = libPreviewApply;
+  libClosePreviewBtn.onClick = libPreviewClose;
   libStar.onClick = libToggleStar;
   libRemove.onClick = catRemoveSelected;
   libPrev.onClick = function () { if (libPage > 0) { libPage--; libSel = libPage * LIB_PAGE; libRefreshCells(); } };
@@ -7162,6 +7312,7 @@ catLibraryRelabel();
     welcomeBody: welcomeBody,
     notes: function () { return NOTES; },
     capActions: capActions,
+    previewRow: function () { return libPreviewRow.visible; },
     tabStripWidth: function () {
       var total = 0;
       for (var i = 0; i < tabs.children.length; i++) {

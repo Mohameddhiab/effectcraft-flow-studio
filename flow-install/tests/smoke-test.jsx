@@ -721,6 +721,35 @@ function pump(n) {
   button("Load this file").onClick();
   check("v3 pack loads back from its file", /Pack importé/.test(F.status()), F.status());
 
+  // 3b. Preview: a temporary "Flow Preview" comp shows the item in the viewer; Apply rebuilds it
+  // in the user's comp in one undo and removes the scratch comp; Close just removes it.
+  app.run("comp.open", { comp: comp.__id });
+  libGo("Titles");
+  libPick("Heading");
+  var userLayers = comp.numLayers;
+  button("Preview").onClick();
+  check("v3 preview opens with the preview row", F.previewRow() === true, F.previewRow());
+  var pv = null;
+  for (var pvi = 1; pvi <= app.project.numItems; pvi++) {
+    var pit = app.project.item(pvi);
+    if (pit.name === "Flow Preview") pv = pit;
+  }
+  check("v3 preview builds a Flow Preview comp", !!pv && pv.numLayers >= 1, pv ? pv.numLayers : "no comp");
+  button("Apply preview").onClick();
+  check("v3 apply rebuilds the item in the user comp", comp.numLayers === userLayers + 1, comp.numLayers - userLayers);
+  check("v3 apply closes the preview row", F.previewRow() === false, F.previewRow());
+  var pvGone = true;
+  for (var pvj = 1; pvj <= app.project.numItems; pvj++) if (app.project.item(pvj).name === "Flow Preview") pvGone = false;
+  check("v3 apply removes the scratch comp", pvGone, pvGone);
+  libPick("Heading");
+  button("Preview").onClick();
+  check("v3 preview reopens", F.previewRow() === true, F.previewRow());
+  button("Close preview").onClick();
+  check("v3 close removes the preview row", F.previewRow() === false, F.previewRow());
+  pvGone = true;
+  for (var pvk = 1; pvk <= app.project.numItems; pvk++) if (app.project.item(pvk).name === "Flow Preview") pvGone = false;
+  check("v3 close removes the scratch comp", pvGone, pvGone);
+
   // 4. Language switching: the whole shell follows en -> ar -> en.
   check("v3 switch to English", F.setLanguage("en") === true && F.language() === "en", F.language());
   check("v3 English tab labels", F.mainTabs.children[0].text === "Library" && F.mainTabs.children[4].text === "Settings", F.mainTabs.children[0].text + "/" + F.mainTabs.children[4].text);
